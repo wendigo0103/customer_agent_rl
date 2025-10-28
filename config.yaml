@@ -1,0 +1,44 @@
+# Document Processing Configuration
+document_processing:
+  chunk_size: 500                    # Number of characters per chunk
+  chunk_overlap: 50                  # Overlap between chunks
+  supported_formats: [".txt", ".pdf", ".md", ".docx"]
+  docs_folder: "./docs"              # Path to documents folder
+
+# Embedding Configuration
+embeddings:
+  model_name: "sentence-transformers/all-MiniLM-L6-v2"
+  device: "cpu"                      # Options: cpu, cuda
+  cache_folder: "./models"           # Local model cache
+
+# Vector Database Configuration
+vector_db:
+  type: "chroma"                     # Options: chroma, faiss
+  persist_directory: "./vector_db"   # Local storage path
+  collection_name: "customer_support_docs"
+
+# RAG Pipeline Configuration
+rag:
+  retrieval_top_k: 3                 # Number of relevant chunks to retrieve
+  similarity_threshold: 0.5          # Minimum similarity score for retrieval
+  max_context_length: 2000           # Maximum context length for LLM
+
+# Language Model Configuration
+llm:
+  model_name: "gpt2"                 # Reliable lightweight model
+  max_length: 100                    # Maximum response length (shorter for better quality)
+  temperature: 0.3                   # Lower temperature for more focused responses
+  device: "cpu"                      # Options: cpu, cuda
+
+# Reinforcement Learning Configuration
+rl:
+  feedback_db_path: "./feedback.db"  # SQLite database for feedback storage
+  learning_rate: 0.1                 # RL learning rate
+  initial_weight: 1.0                # Initial response strategy weight
+  decay_factor: 0.95                 # Weight decay for negative feedback
+
+# CLI Interface Configuration
+cli:
+  welcome_message: "Welcome to AI Customer Support! Type 'quit' to exit."
+  feedback_prompt: "Was this response helpful? (good/bad/skip): "
+  max_history: 10                    # Number of conversation turns to remember

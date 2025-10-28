@@ -1,0 +1,28 @@
+# Core dependencies
+langchain>=0.1.0
+langchain-community>=0.0.20
+langchain-huggingface>=0.0.1
+
+# Vector databases
+chromadb>=0.4.0
+faiss-cpu>=1.7.4
+
+# HuggingFace models and embeddings
+sentence-transformers>=2.2.2
+transformers>=4.35.0
+torch>=2.0.0
+accelerate>=0.24.0
+
+# Document processing
+pypdf2>=3.0.0
+python-docx>=0.8.11
+unstructured>=0.10.0
+
+# Configuration and data handling
+pyyaml>=6.0
+pandas>=2.0.0
+numpy>=1.24.0
+
+# CLI interface
+click>=8.1.0
+rich>=13.5.0
